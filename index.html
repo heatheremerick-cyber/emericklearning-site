@@ -58,6 +58,10 @@ footer a:focus-visible{outline-color:#FFFFFF}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.draw-line,.draw-head,.mark,.bubble-pop{animation:none}.note,.pnote{transition:none}}
 a:focus-visible{outline:3px solid #4E2A5E;outline-offset:3px}
 .hl{background:linear-gradient(transparent 50%, #DCC8E6 50%, #DCC8E6 90%, transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+.hl{background-repeat:no-repeat;background-size:100% 100%}
+.js .hl-draw{background-size:0% 100%;transition:background-size .8s ease-out}
+.js .hl-draw.on{background-size:100% 100%}
+@media (prefers-reduced-motion: reduce){.js .hl-draw{background-size:100% 100%;transition:none}}
 .proj-toggle{display:none}
 @media (max-width: 640px){
   .js .proj-list:not(.open) .proj-more{display:none}
@@ -165,7 +169,7 @@ footer .foot-btn:hover{background:#F1ECF5 !important;color:#4E2A5E !important}
 <section aria-label="What clients say" style="max-width: 1160px; margin: 0 auto; padding: 0 32px 56px">
 <div style="border-top: 1px solid #D5CAB7; padding-top: 56px; display: flex; flex-direction: column; gap: 56px">
 <div style="max-width: 940px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 16px">
-<blockquote style="margin: 0; font-family: 'Familjen Grotesk', sans-serif; font-weight: 400; font-size: clamp(24px, 1.5vw + 16px, 34px); line-height: 1.25; color: #1D1B18">“Her ability to work seamlessly with subject matter experts is remarkable; she adeptly <span class="hl">transforms their ideas and materials into engaging, interactive learning experiences</span>.”</blockquote>
+<blockquote style="margin: 0; font-family: 'Familjen Grotesk', sans-serif; font-weight: 400; font-size: clamp(24px, 1.5vw + 16px, 34px); line-height: 1.25; color: #1D1B18">“Her ability to work seamlessly with subject matter experts is remarkable; she adeptly <span class="hl hl-draw">transforms their ideas and materials into engaging, interactive learning experiences</span>.”</blockquote>
 <figcaption style="font-size: 16px; line-height: 1.5; color: #5A5349"><strong style="display: block; color: #1D1B18">Judy Nabb</strong>Director, Learning, Development &amp; Engagement, Brown University</figcaption>
 </figure></div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px 64px; align-items: start">
@@ -241,6 +245,8 @@ footer .foot-btn:hover{background:#F1ECF5 !important;color:#4E2A5E !important}
 </div>
 <script>
 document.documentElement.classList.add("js");
+var hd=document.querySelector(".hl-draw");
+if(hd){if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){hd.classList.add("on");io.disconnect();}});},{threshold:0.6});io.observe(hd);}else{hd.classList.add("on");}}
 var pt=document.querySelector(".proj-toggle");
 if(pt){pt.addEventListener("click",function(){var l=document.getElementById("proj-list");l.classList.add("open");pt.setAttribute("aria-expanded","true");pt.hidden=true;var c=l.querySelector(".proj-more");if(c){c.setAttribute("tabindex","-1");c.focus();}});}
 document.querySelectorAll('.quiz-opt').forEach(function(b){
