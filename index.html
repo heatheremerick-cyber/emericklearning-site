@@ -71,6 +71,11 @@ a:focus-visible{outline:3px solid #4E2A5E;outline-offset:3px}
 }
 .proj-toggle:hover{background:#F1ECF5 !important}
 .proj-toggle:focus-visible{outline:3px solid #4E2A5E;outline-offset:3px}
+.ways{list-style:none;margin:24px 0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:17px;line-height:1.45;color:#E7DDEC}
+.ways li{position:relative;padding-left:28px}
+.ways li::before{content:"";position:absolute;left:0;top:.28em;width:14px;height:14px;background:var(--c);box-shadow:0 2px 3px rgba(0,0,0,.25);transform:rotate(-4deg)}
+.ways li:nth-child(2)::before{transform:rotate(3deg)}
+.ways strong{color:#FFFFFF;font-weight:600}
 footer .foot-btn:hover{background:#F1ECF5 !important;color:#4E2A5E !important}
 
 /* hero drawing: stacks on narrow screens instead of hiding */
@@ -238,7 +243,13 @@ footer .foot-btn:hover{background:#F1ECF5 !important;color:#4E2A5E !important}
 <div style="max-width: 1160px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 64px">
 <div style="flex: 1 1 460px; max-width: 640px">
 <h2 class="cta" style="margin: 0 0 16px; font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.12">Have a project in mind?</h2>
-<p style="margin: 0; font-size: 18px; color: #E7DDEC; max-width: 640px">Tell me what you want people to do differently, and we'll work out whether you need design, development, delivery, or a mix. I often work with agencies that need an extra instructional designer, developer, or facilitator.</p>
+<p style="margin: 0; font-size: 18px; color: #E7DDEC; max-width: 640px">Tell me what you want people to do differently, and we'll work out whether you need design, development, delivery, or a mix.</p>
+<ul class="ways">
+<li style="--c: #FFE8A3"><strong>A whole course or program,</strong> from design through delivery</li>
+<li style="--c: #CDEBF5"><strong>One part of it:</strong> the design, the e&#8209;learning build, or facilitating your sessions</li>
+<li style="--c: #F6D3DD"><strong>Extra help for agencies,</strong> working under your brand and in your process</li>
+</ul>
+<p style="margin: 0; font-size: 18px; color: #FFFFFF; font-weight: 600">It starts with a short call. Now booking projects for 2027.</p>
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
 <a href="mailto:heather@emericklearning.com" class="foot-btn" style="display: inline-block; padding: 14px 28px; background: #FFFFFF; color: #4E2A5E; text-decoration: none; font-weight: 600; font-size: 18px; border-radius: 8px">Tell me about your project</a>
