@@ -100,6 +100,17 @@ footer .foot-btn:hover{background:#F1ECF5 !important;color:#4E2A5E !important}
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-ZKXQVC5G0E');
+  // Count clicks on the email link as an "email_click" event
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    var where = a.closest('section, footer, header');
+    gtag('event', 'email_click', {
+      link_text: (a.textContent || '').trim().slice(0, 100),
+      link_location: where ? (where.id || where.tagName.toLowerCase()) : 'page',
+      transport_type: 'beacon'
+    });
+  });
 </script>
 </head>
 <body>
