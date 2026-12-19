@@ -179,6 +179,7 @@ footer .foot-btn:hover{background:#F1ECF5 !important;color:#4E2A5E !important}
 <a href="mailto:heather@emericklearning.com" class="foot-btn" style="display: inline-block; padding: 14px 28px; background: #FFFFFF; color: #4E2A5E; text-decoration: none; font-weight: 600; font-size: 18px; border-radius: 8px">Tell me about your project</a>
 <div style="display: flex; gap: 32px; flex-wrap: wrap; font-size: 18px; font-weight: 600">
 <a href="mailto:heather@emericklearning.com" style="color: #FFFFFF; display: inline-flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>heather@emericklearning.com</a>
+<button type="button" class="copy-email" style="font: inherit; font-size: 15px; font-weight: 600; color: #FFFFFF; background: transparent; border: 1.5px solid rgba(255,255,255,0.7); border-radius: 6px; padding: 6px 12px; cursor: pointer">Copy email address</button>
 <a href="https://www.linkedin.com/in/heather-ahlburn-emerick/" style="color: #FFFFFF; display: inline-flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16.5"/><circle cx="8" cy="7.6" r="0.6" fill="currentColor"/><path d="M12 16.5v-6"/><path d="M12 13.2c0-1.6 1-2.7 2.4-2.7s2.1 1 2.1 2.6v3.4"/></svg>LinkedIn</a>
 </div>
 </div>
@@ -197,5 +198,6 @@ document.querySelectorAll('.quiz-opt').forEach(function(b){
   });
 });
 </script>
+<script>{for(const b of document.querySelectorAll('.copy-email')){b.addEventListener('click',async()=>{const t='heather@emericklearning.com';let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(_){}}if(typeof gtag==='function')gtag('event','email_copy');b.textContent=ok?'Copied':t;setTimeout(()=>{b.textContent='Copy email address'},2000)})}}</script>
 </body>
 </html>
